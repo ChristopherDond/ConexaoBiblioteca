@@ -1,3 +1,4 @@
+require('dotenv').config();
 const express = require('express');
 const mysql   = require('mysql2/promise');
 const cors    = require('cors');
@@ -9,11 +10,11 @@ app.use(express.json());
 app.use(express.static(path.join(__dirname, 'public')));
 
 const pool = mysql.createPool({
-  host:               '137.131.242.237',
-  port:               3306,
-  database:           'CrudDB',
-  user:               'crud_user',
-  password:           'Senac2026@',
+  host:               process.env.DB_HOST || 'localhost',
+  port:               Number(process.env.DB_PORT) || 3306,
+  database:           process.env.DB_NAME || 'CrudDB',
+  user:               process.env.DB_USER || 'root',
+  password:           process.env.DB_PASSWORD || '',
   waitForConnections: true,
   connectionLimit:    10,
   charset:            'utf8mb4',
